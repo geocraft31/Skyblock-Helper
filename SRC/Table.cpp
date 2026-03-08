@@ -36,12 +36,15 @@ void TableComponent::addRow(const vector<string> &values) {
 }
 
 void TableComponent::selectHeader(int index) {
+  if (index == selectedHeader)
+    return;
+  selectedHeader = index;
   for (int i = 0; i < headers.size(); i++) {
     auto &cell = headers[i];
     if (cell.isSelected()) {
       cell.unselect();
     }
-    if (i == index) {
+    if (i == selectedHeader) {
       cell.select();
     }
   }
