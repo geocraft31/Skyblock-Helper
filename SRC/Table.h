@@ -42,8 +42,6 @@ public:
 
   ftxui::Component component();
 
-  void selectHeader(int index);
-
   ftxui::Element OnRender() override;
   bool Focusable() const override;
   bool OnEvent(ftxui::Event event) override;
@@ -53,9 +51,14 @@ private:
   vector<vector<string>> dataValues;
   vector<HeaderCell> headers;
 
+  bool reverseOrder;
+
   ftxui::Component tableComponent;
 
   bool onEvent(ftxui::Event event);
+
+  void selectHeader();
+  void sortTable();
 };
 
 #endif

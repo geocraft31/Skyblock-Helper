@@ -15,6 +15,7 @@
 #include <ftxui/screen/color.hpp>
 #include <ftxui/screen/screen.hpp>
 #include <iostream>
+#include <string>
 #include <vector>
 
 using namespace std;
@@ -38,15 +39,15 @@ void displayForge() {
   auto tableComponent = ftxui::Make<TableComponent>();
   tableComponent->setHeaders({"Name", "Cost", "Profit", "Money / Hour"});
   for (auto recipe : RecipeType::ForgeRecipeList) {
+    cerr << recipe.getName() << " : " << recipe.getMoneyHour() << endl;
     tableComponent->addRow({recipe.getName(), formatDouble(recipe.getCost()),
-                            formatDouble(recipe.getProfit()),
-                            formatDouble(recipe.getMoneyHour())});
+                            to_string(recipe.getProfit()),
+                            to_string(recipe.getMoneyHour())});
   };
 
   auto container = ftxui::Container::Vertical({tableComponent});
 
   auto logic = ftxui::CatchEvent(container, [&](ftxui::Event event) {
-    cerr << "FROM MAIN " << endl;
     if (event == ftxui::Event::Character('q') ||
         event == ftxui::Event::Escape) {
       screen.Exit();
