@@ -1,4 +1,5 @@
 #include "HypixelApi.h"
+#include <exception>
 #include <iostream>
 #include <nlohmann/json_fwd.hpp>
 
@@ -6,6 +7,13 @@ size_t WriteCallback(void *ptr, size_t size, size_t nmemb, string *data) {
   data->append((char *)ptr, size * nmemb);
   return size * nmemb;
 }
+
+HypixelExcpetions::ItemNotFound::ItemNotFound(const char *msg) {
+  message = msg;
+};
+const char *HypixelExcpetions::ItemNotFound::what() const noexcept {
+  return message.c_str();
+};
 
 HypixelClient::HypixelClient() {
   loadBazaar();
@@ -39,11 +47,29 @@ int HypixelClient::loadBazaar() {
   return -1;
 }
 
+Price HypixelClient::getBazaarPrice(const string &itemID) const {
+  try {
+    Price price;
+    nlohmann::json item = bazaarProducts.at(itemID);
+    nlohmann::json status = item["quick_status"];
+    price.instaBuyPrice = status["buyPrice"];
+    price.instaSellPrice = status["sellPrice"];
+    return price;
+  } catch (exception e) {
+    throw HypixelExcpetions::ItemNotFound("Item not found in bazaar");
+  }
+}
+
+Price HypixelClient::getAuctionPrice(const string &itemID) const {}
+
 Price HypixelClient::getPrice(const string &itemID) const {
-  nlohmann::json item = bazaarProducts[itemID];
-  nlohmann::json status = item["quick_status"];
   Price price;
-  price.instaBuyPrice = status["buyPrice"];
-  price.instaSellPrice = status["sellPrice"];
+
+  try {
+    price = getBazaarPrice(itemID);
+  } catch (HypixelExcpetions::ItemNotFound e) {
+    price = getAuctionPrice(itemID);
+  }
+
   return price;
 }

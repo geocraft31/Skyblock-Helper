@@ -45,6 +45,12 @@ const vector<ForgeRecipe> ForgeRecipeList = {
                 1, "Tungsten Collection 3 HOTM 7"),
     ForgeRecipe({Item("GLACITE_JEWEL", 3)}, {Item("BEJEWELED_HANDLE")},
                 30.0 / 60 / 60, "HOTM 2"),
+    ForgeRecipe({Item("TREASURITE", 10), Item("ENCHANTED_IRON_BLOCK", 1),
+                 Item("ENCHANTED_REDSTONE_BLOCK", 3), Item("GOLDEN_PLATE", 1)},
+                {Item("DRILL_MOTOR")}, 24 + 6, "HOTM 2"),
+    // ForgeRecipe({Item("ENCHANTED_COAL_BLOCK", 2)}, {Item("FUEL_CANISTER")},
+    // 10,
+    //             "HOTM 2"),
 };
 }; // namespace RecipeType
 

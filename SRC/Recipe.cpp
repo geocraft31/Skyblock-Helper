@@ -1,5 +1,6 @@
 #include "Recipe.h"
 #include <cmath>
+#include <iostream>
 #include <vector>
 
 RecipeType::Recipe::Recipe(const vector<Item> &inputs,
